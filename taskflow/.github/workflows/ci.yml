@@ -1,0 +1,61 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  core-api:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - working-directory: services/core-api
+        run: npm install
+      - working-directory: services/core-api
+        run: npx tsc -p tsconfig.json --noEmit
+
+  notification-service:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - working-directory: services/notification-service
+        run: npm install
+      - working-directory: services/notification-service
+        run: npx tsc -p tsconfig.json --noEmit
+
+  frontend:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - working-directory: frontend
+        run: npm install
+      - working-directory: frontend
+        run: npm run build
+
+  atdd:
+    runs-on: ubuntu-latest
+    needs: [core-api, notification-service]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - working-directory: services/core-api
+        run: npm install
+      - working-directory: services/notification-service
+        run: npm install
+      - working-directory: tests/acceptance
+        run: npm install
+      - working-directory: tests/acceptance
+        run: npm test

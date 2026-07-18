@@ -1,0 +1,40 @@
+version: "3.9"
+
+services:
+  notification-service:
+    build: ./services/notification-service
+    ports:
+      - "4100:4100"
+    environment:
+      - PORT=4100
+      - DB_PATH=/data/notifications.db
+    volumes:
+      - notification-data:/data
+
+  core-api:
+    build: ./services/core-api
+    ports:
+      - "4000:4000"
+    environment:
+      - PORT=4000
+      - JWT_SECRET=change-me-in-production
+      - NOTIFICATION_SERVICE_URL=http://notification-service:4100
+      - DB_PATH=/data/tasks.db
+    volumes:
+      - core-data:/data
+    depends_on:
+      - notification-service
+
+  frontend:
+    build: ./frontend
+    ports:
+      - "5173:5173"
+    environment:
+      - VITE_CORE_API_URL=http://localhost:4000
+      - VITE_NOTIFICATION_SERVICE_URL=http://localhost:4100
+    depends_on:
+      - core-api
+
+volumes:
+  core-data:
+  notification-data:

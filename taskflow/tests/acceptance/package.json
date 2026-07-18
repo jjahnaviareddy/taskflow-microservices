@@ -1,0 +1,20 @@
+{
+  "name": "taskflow-acceptance-tests",
+  "version": "1.0.0",
+  "description": "ATDD (Gherkin/Cucumber) acceptance suite for TaskFlow's core-api and notification-service",
+  "scripts": {
+    "test": "cucumber-js"
+  },
+  "dependencies": {
+    "@cucumber/cucumber": "^10.9.0",
+    "@types/node": "^20.14.9",
+    "better-sqlite3": "^11.3.0",
+    "expect": "^29.7.0",
+    "node-fetch": "^2.7.0",
+    "ts-node": "^10.9.2",
+    "typescript": "^5.5.3"
+  },
+  "devDependencies": {
+    "@types/node-fetch": "^2.6.11"
+  }
+}
